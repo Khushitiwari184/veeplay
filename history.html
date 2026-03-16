@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>Watch History</h1>
+    <button onclick="window.location.href='index.html'" class="home-button">Home</button>
+    <button onclick="clearHistory()">Clear All History</button>
+</header>
+<main>
+    <div id="iframe-container"></div>
+</main>
+<script>
+    const history = JSON.parse(localStorage.getItem('yt_history')) || [];
+    const root = document.getElementById("iframe-container");
+
+    function showHistory() {
+        if (history.length === 0) {
+            root.innerHTML = '<p>No watch history available.</p>';
+        } else {
+            const uniqueHistory = [...new Set(history)]; // Remove duplicate video IDs
+            uniqueHistory.reverse().forEach((id) => {
+                const div = document.createElement("div");
+                div.innerHTML = `
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/${id}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                `;
+                root.appendChild(div);
+            });
+        }
+    }
+
+    function clearHistory() {
+        localStorage.removeItem("yt_history");
+        root.innerHTML = '<p>History Cleared Successfully!</p>';
+    }
+
+    window.addEventListener("DOMContentLoaded", showHistory);
+</script>
+</body>
+</html>

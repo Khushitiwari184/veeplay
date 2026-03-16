@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Player</title>
+</head>
+
+<body>
+    <iframe width="560" height="315" src="" title="YouTube video player" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+    <script>
+        const iframe = document.querySelector('iframe');
+        const videoId = new URLSearchParams(window.location.search).get("id");
+
+        if (videoId) {
+            iframe.src = `https://www.youtube.com/embed/${videoId}`;
+            
+            const youtubeHistory = localStorage.getItem('yt_history');
+            const historyArray = youtubeHistory ? JSON.parse(youtubeHistory) : [];
+
+            historyArray.push(videoId);
+            localStorage.setItem("yt_history", JSON.stringify(historyArray));
+        } else {
+            alert("No video found!");
+        }
+    </script>
+</body>
+
+</html>
